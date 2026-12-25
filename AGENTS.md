@@ -45,7 +45,7 @@
 ### A5. งานที่กำลังทำ (Active claims)
 | ผู้ทำ | เริ่ม (ICT) | path | งาน | Task |
 |---|---|---|---|---|
-| — | — | — | ไม่มีไฟล์ที่กำลังแก้ | — |
+| Claude | 2026-12-25 11:45 | `scripts/try_round_here.py`, `scripts/test_try_round_here.py`, `.github/workflows/round-trial.yml`, `ci.yml` | ลองรอบเก็บข้อมูลบน GitHub โดยไม่เผยแพร่ (ผู้ใช้ขอ เตรียมกรณีไม่มี VPS) | — |
 
 ### A6. บันทึกล่าสุด (ใหม่สุดอยู่บน · บันทึกที่เก่ากว่าและฉบับเต็มอยู่ใน `private/handoffs/` ดูดัชนีที่ `private/handoffs/README.md` · ส่วนที่ย้ายออกเมื่อเข้าถึง private ไม่ได้: `docs/agents-archive.md`)
 

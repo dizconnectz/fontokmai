@@ -1,0 +1,26 @@
+# Can GitHub's computers read our sources, if the VPS is gone one day (user 2026-12-25)? One collector round with an
+# empty database, by hand only, publishing nothing: no secret, no deploy key, read-only token. The answer is in the
+# run's log and summary. Not a collector: design 4.9 keeps Actions as a backup only.
+name: round-trial
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: round-trial
+  cancel-in-progress: false
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - run: uv sync --locked --no-dev
+        working-directory: pipeline
+      - name: One round, nothing published (report in the log and the summary)
+        working-directory: pipeline
+        run: |
+          uv run --no-dev python ../scripts/try_round_here.py --work "$RUNNER_TEMP/trial" --report "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
